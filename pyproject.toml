@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cmtrl-netscope"
-version = "1.2.0"
+version = "1.3.0"
 description = "A Python CLI for checking DNS records, TCP ports, and HTTP headers"
 authors = [{name = "cmtrl"}]
 readme = "README.md"

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0
 
 - Add `--summary` for a compact terminal view with section states and result counts.
 - Remove the standalone `netscope-demo` command and its example media.

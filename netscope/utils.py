@@ -14,7 +14,7 @@ import unicodedata
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 SCHEMA_VERSION = "1.2"
 CHECKS = ("dns", "ports", "http")
 COMMON_PORTS = (21, 22, 80, 443, 8080, 8443)
