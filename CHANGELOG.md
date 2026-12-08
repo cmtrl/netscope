@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add `--summary` for a compact terminal view with section states and result counts.
+- Remove the standalone `netscope-demo` command and its example media.
+
 ## 1.2.0
 
 - Add `--only dns`, `--only ports`, `--only http`, and combined selections.

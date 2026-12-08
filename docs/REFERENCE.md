@@ -14,7 +14,7 @@ The HTTP request is independent: `-p 22` does not suppress a URL's HTTP check.
 Port ranges are inclusive, duplicates are removed, and at most 1024 ports and
 16 resolved addresses are selected. Address truncation is shown and recorded.
 
-## Selecting checks and displaying open ports
+## Selecting checks and choosing a terminal view
 
 All three checks run by default. Use `--only dns`, `--only ports`, or
 `--only http` to run one check. Combine them with commas, for example
@@ -33,6 +33,10 @@ localhost return a skipped DNS section and exit 1 because no results were obtain
 probes remain in summary counts and JSON, including with `--open --json`.
 The terminal reports how many rows were hidden and warns about inconclusive
 probes. Unselected checks are omitted from terminal tables and counts.
+
+`--summary` shows the overall result, selected section states, and result counts
+without the banner or detail tables. It only affects terminal output: `--json`
+still prints the full report, and `-o json` still saves the full report.
 
 ## DNS and connection resolution
 

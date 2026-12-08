@@ -70,33 +70,14 @@ netscope example.com -o json --output-file report.json
 Use `--json` for JSON on stdout, or `--verbose` to see all captured HTTP headers
 in the terminal. The original `-t example.com` argument also works.
 
+Use `--summary` for a compact view of the selected checks, their states, and the
+result counts. You can save a full JSON report at the same time:
+
+```bash
+netscope example.com --summary -o json --output-file report.json
+```
+
 Run `netscope --help` for the remaining options, including timeouts and concurrency.
-
-## Try it locally
-
-With NetScope installed, start the included demo server:
-
-```bash
-netscope-demo
-```
-
-Leave that running. In a second terminal, activate the same environment and run:
-
-```bash
-netscope http://127.0.0.1:8080 -p 8080 -o json --output-file demo.json
-```
-
-You'll see port 8080 open, an HTTP 200 response, and the header checks. The server
-leaves out X-Frame-Options so there's a missing header to show. HSTS doesn't apply
-to plain HTTP, and DNS is skipped for the IP target. Press Ctrl+C in the server
-terminal when you're done.
-
-If 8080 is busy, start `netscope-demo --port 8081` and use 8081 in the scan too.
-
-![Header checks against the local demo server](https://raw.githubusercontent.com/cmtrl/netscope/main/docs/assets/local-demo.png)
-
-[Watch the demo](https://github.com/cmtrl/netscope/raw/refs/heads/main/docs/assets/netscope-demo-x.mp4)
-· [Local example](https://github.com/cmtrl/netscope/blob/main/docs/DEMO.md)
 
 ## Reading the results
 

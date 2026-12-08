@@ -38,7 +38,6 @@ Check installation in a fresh virtual environment after the upload:
 python -m pip install cmtrl-netscope
 netscope --version
 netscope --help
-netscope-demo --help
 ```
 
 Then add a GitHub release with the matching version tag and release notes.

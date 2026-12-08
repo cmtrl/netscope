@@ -25,7 +25,6 @@ Documentation = "https://github.com/cmtrl/netscope/blob/main/docs/REFERENCE.md"
 
 [project.scripts]
 netscope = "netscope.cli:main"
-netscope-demo = "netscope.demo:main"
 
 [tool.setuptools.packages.find]
 include = ["netscope*"]

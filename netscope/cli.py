@@ -112,6 +112,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--no-color", action="store_true", help="disable terminal colors")
     parser.add_argument("--json", action="store_true", help="write only JSON to stdout for scripts")
+    parser.add_argument(
+        "--summary", action="store_true", help="show section states and counts instead of detail tables"
+    )
     parser.add_argument("-v", "--verbose", action="store_true", help="also display all captured HTTP headers")
     parser.add_argument(
         "--show-sensitive-headers",
@@ -218,7 +221,14 @@ def render_http(console: Console, http: dict[str, Any], verbose: bool) -> None:
         console.print(Text.assemble("Technology hints: ", safe(hints or "none declared")))
 
 
-def render_report(console: Console, report: dict[str, Any], verbose: bool = False, open_only: bool = False) -> None:
+def render_report(
+    console: Console,
+    report: dict[str, Any],
+    verbose: bool = False,
+    open_only: bool = False,
+    *,
+    summary_only: bool = False,
+) -> None:
     checks = report.get("settings", {}).get("checks", CHECKS)
     labels = {"dns": "DNS", "ports": "TCP", "http": "HTTP"}
     console.print(
@@ -252,6 +262,15 @@ def render_report(console: Console, report: dict[str, Any], verbose: bool = Fals
             )
         if parts:
             console.print("    ".join(parts), style="bold")
+    if summary_only:
+        states = Text("Check states: ")
+        for index, kind in enumerate(checks):
+            if index:
+                states.append(" · ")
+            states.append(f"{labels[kind]}: ")
+            states.append_text(status_text(report[kind]["status"]))
+        console.print(states)
+        return
     if "dns" in checks:
         render_dns(console, report["dns"])
     if "ports" in checks:
@@ -280,20 +299,27 @@ def silence_stdout() -> None:
 
 
 def emit_report(
-    console: Console, report: dict[str, Any], json_output: bool, verbose: bool, open_only: bool = False
+    console: Console,
+    report: dict[str, Any],
+    json_output: bool,
+    verbose: bool,
+    open_only: bool = False,
+    *,
+    summary_only: bool = False,
 ) -> bool:
     try:
         if json_output:
             sys.stdout.write(json.dumps(report, ensure_ascii=True, indent=2, allow_nan=False) + "\n")
         else:
-            console.print(
-                Panel(
-                    Text(BANNER, style="bold cyan"),
-                    subtitle=f"v{VERSION} · cmtrl · DNS / TCP / HTTP",
-                    border_style="cyan",
+            if not summary_only:
+                console.print(
+                    Panel(
+                        Text(BANNER, style="bold cyan"),
+                        subtitle=f"v{VERSION} · cmtrl · DNS / TCP / HTTP",
+                        border_style="cyan",
+                    )
                 )
-            )
-            render_report(console, report, verbose, open_only)
+            render_report(console, report, verbose, open_only, summary_only=summary_only)
         sys.stdout.flush()
     except OSError as exc:
         # Windows reports a closed output pipe as EINVAL rather than EPIPE.
@@ -351,7 +377,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.output == "json":
             destination = write_json(report, args.output_file or default_output(target))
         exit_code = 1 if report["status"] == "failed" else 0
-        if not emit_report(console, report, args.json, args.verbose, args.open_only):
+        if not emit_report(console, report, args.json, args.verbose, args.open_only, summary_only=args.summary):
             return exit_code
         if destination:
             (error_console if args.json else console).print(
